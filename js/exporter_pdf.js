@@ -470,6 +470,19 @@
       text: `EXPEDIENTE AS-BUILT · LÁMINA DXF CON COTAS · Generado el ${new Date().toLocaleString()} · Rhino 8 Compatible`,
       color: [0.35, 0.42, 0.52]
     });
+    if (global.ASBuiltVoiceordHandoff) {
+      const handoff = global.ASBuiltVoiceordHandoff.buildVoiceordHandoff(project);
+      global.ASBuiltVoiceordHandoff.payloadMarkerLines(handoff).forEach((line, idx) => {
+        texts.push({
+          font: 'F1',
+          size: 4,
+          x: margin + 8,
+          y: margin + 22 + (idx * 5),
+          text: line,
+          color: [0.06, 0.09, 0.16]
+        });
+      });
+    }
 
     // 4. Compilar archivo PDF 1.4 Vectorial Nativo
     const streamContent = [];
